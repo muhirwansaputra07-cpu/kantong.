@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>kantong — money tracker tanpa ribet</title>
     <script>
-        // Terapkan tema lebih awal supaya tidak berkedip saat halaman dimuat
         (function () {
             try {
                 var t = localStorage.getItem("dompetku_tema");
@@ -16,1070 +15,21 @@
             } catch (e) {}
         })();
     </script>
-    <style>
-        :root {
-            color-scheme: light;
-            --bg: #f1f5f9;
-            --teks: #0f172a;
-            --redup: #475569;
-            --redup2: #64748b;
-            --kartu: #ffffff;
-            --garis: #cbd5e1;
-            --garis-lembut: #e2e8f0;
-            --primer: #0284c7;
-            --primer-hover: #0369a1;
-            --input: #ffffff;
-            --chip: #f8fafc;
-            --chip-teks: #334155;
-            --sekunder: #e2e8f0;
-            --sekunder-teks: #0f172a;
-            --bahaya: #fee2e2;
-            --bahaya-teks: #dc2626;
-            --masuk: #059669;
-            --keluar: #dc2626;
-            --bayangan: 0 4px 12px rgba(15, 23, 42, 0.06);
-            --peringatan-bg: #fef3c7;
-            --peringatan-teks: #92400e;
-            --peringatan-garis: #fcd34d;
-        }
-        :root[data-tema="gelap"] {
-            color-scheme: dark;
-            --bg: #0b1220;
-            --teks: #e2e8f0;
-            --redup: #94a3b8;
-            --redup2: #94a3b8;
-            --kartu: #111a2e;
-            --garis: #334155;
-            --garis-lembut: #1e293b;
-            --input: #0b1220;
-            --chip: #0b1220;
-            --chip-teks: #cbd5e1;
-            --sekunder: #1e293b;
-            --sekunder-teks: #e2e8f0;
-            --bahaya: #3b1219;
-            --bahaya-teks: #fca5a5;
-            --masuk: #34d399;
-            --keluar: #fb7185;
-            --bayangan: 0 4px 12px rgba(0, 0, 0, 0.35);
-            --peringatan-bg: #3a2a07;
-            --peringatan-teks: #fcd34d;
-            --peringatan-garis: #6b4e10;
-        }
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--teks);
-            margin: 0;
-            padding: 20px 14px 90px;
-        }
-        .container {
-            max-width: 560px;
-            margin: auto;
-        }
-        header {
-            text-align: center;
-            margin-bottom: 20px;
-            position: relative;
-        }
-        header h1 {
-            margin: 0 0 6px;
-            color: var(--teks);
-            font-size: 34px;
-            font-weight: 800;
-            letter-spacing: -1.5px;
-            line-height: 1;
-        }
-        header h1 .titik {
-            color: var(--primer);
-        }
-        header p {
-            margin: 0;
-            color: var(--redup);
-            font-size: 14px;
-        }
-        .tema-btn {
-            position: absolute;
-            right: 0;
-            top: 0;
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            border: 1px solid var(--garis);
-            background-color: var(--kartu);
-            font-size: 17px;
-            cursor: pointer;
-            line-height: 1;
-        }
-        .banner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            background-color: var(--peringatan-bg);
-            color: var(--peringatan-teks);
-            border: 1px solid var(--peringatan-garis);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 13px;
-            margin-bottom: 16px;
-        }
-        .banner[hidden] {
-            display: none;
-        }
-        .banner-btn {
-            border: none;
-            background-color: var(--peringatan-teks);
-            color: var(--peringatan-bg);
-            font-weight: bold;
-            font-size: 12px;
-            padding: 6px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        .card {
-            background-color: var(--kartu);
-            border-radius: 14px;
-            padding: 18px;
-            margin-bottom: 16px;
-            box-shadow: var(--bayangan);
-        }
-        .saldo-utama {
-            text-align: center;
-            background: linear-gradient(135deg, #0f172a, #1e293b);
-            color: #ffffff;
-        }
-        :root[data-tema="gelap"] .saldo-utama {
-            border: 1px solid #334155;
-        }
-        .saldo-utama small {
-            color: #cbd5e1;
-            font-size: 13px;
-        }
-        .saldo-utama h2 {
-            margin: 6px 0 14px;
-            font-size: 32px;
-        }
-        .saldo-minus {
-            color: #fca5a5;
-        }
-        .periode-baris {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 10px;
-            text-align: left;
-        }
-        .periode-baris label {
-            margin: 0;
-            color: #cbd5e1;
-            font-size: 12px;
-            white-space: nowrap;
-        }
-        .periode-baris select {
-            width: auto;
-            flex: 1;
-            max-width: 220px;
-            padding: 7px 8px;
-            font-size: 13px;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-        .periode-baris select option {
-            background-color: #1e293b;
-            color: #f8fafc;
-        }
-        .ringkasan {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        .ringkasan-box {
-            background-color: rgba(255, 255, 255, 0.08);
-            padding: 10px;
-            border-radius: 10px;
-        }
-        .ringkasan-box span {
-            display: block;
-            font-size: 12px;
-            color: #cbd5e1;
-            margin-bottom: 4px;
-        }
-        .angka-masuk {
-            color: #34d399;
-            font-weight: bold;
-            font-size: 15px;
-        }
-        .angka-keluar {
-            color: #fb7185;
-            font-weight: bold;
-            font-size: 15px;
-        }
-        .card h3 {
-            margin: 0 0 12px;
-            font-size: 16px;
-        }
-        .card h4 {
-            margin: 14px 0 10px;
-            font-size: 13px;
-            color: var(--redup);
-        }
-        .card h4 .sub {
-            font-weight: normal;
-        }
-        .form-group {
-            margin-bottom: 10px;
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        label {
-            display: block;
-            font-size: 13px;
-            color: var(--redup);
-            margin-bottom: 4px;
-        }
-        input, select {
-            width: 100%;
-            min-width: 0;
-            padding: 10px;
-            border: 1px solid var(--garis);
-            border-radius: 8px;
-            font-size: 14px;
-            background-color: var(--input);
-            color: var(--teks);
-            font-family: inherit;
-        }
-        input[type="date"] {
-            min-height: 40px;
-        }
-        input:focus, select:focus {
-            outline: none;
-            border-color: var(--primer);
-        }
-        .error-msg {
-            color: #dc2626;
-            font-size: 13px;
-            min-height: 18px;
-            margin: 4px 0 8px;
-        }
-        :root[data-tema="gelap"] .error-msg {
-            color: #fca5a5;
-        }
-        .btn {
-            width: 100%;
-            padding: 11px;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            font-family: inherit;
-        }
-        .btn[hidden] {
-            display: none;
-        }
-        .btn-primary {
-            background-color: var(--primer);
-            color: #ffffff;
-        }
-        .btn-primary:hover {
-            background-color: var(--primer-hover);
-        }
-        .form-aksi {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-        }
-        .form-aksi.edit {
-            grid-template-columns: 2fr 1fr;
-        }
-        .riwayat-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .riwayat-header h3 {
-            margin: 0;
-        }
-        .filter-grup {
-            display: flex;
-            gap: 6px;
-        }
-        .filter-btn {
-            padding: 5px 10px;
-            border: 1px solid var(--garis);
-            border-radius: 6px;
-            background-color: var(--chip);
-            color: var(--chip-teks);
-            font-size: 12px;
-            cursor: pointer;
-            font-family: inherit;
-        }
-        .filter-btn.aktif {
-            background-color: var(--teks);
-            color: var(--kartu);
-            border-color: var(--teks);
-        }
-        .info-daftar {
-            font-size: 12px;
-            color: var(--redup2);
-            margin: 8px 0 0;
-            min-height: 16px;
-        }
-        .list-transaksi {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--garis-lembut);
-        }
-        .item:last-child {
-            border-bottom: none;
-        }
-        .item.sedang-edit {
-            background-color: var(--chip);
-            box-shadow: -8px 0 0 var(--chip), 8px 0 0 var(--chip);
-        }
-        .item-info {
-            flex: 1;
-            min-width: 0;
-        }
-        .item-judul {
-            font-weight: bold;
-            font-size: 14px;
-            word-break: break-word;
-        }
-        .item-meta {
-            font-size: 12px;
-            color: var(--redup2);
-            margin-top: 2px;
-        }
-        .item-kanan {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap;
-        }
-        .nominal-masuk {
-            color: var(--masuk);
-            font-weight: bold;
-            font-size: 14px;
-        }
-        .nominal-keluar {
-            color: var(--keluar);
-            font-weight: bold;
-            font-size: 14px;
-        }
-        .btn-ikon {
-            border: none;
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 14px;
-            line-height: 1;
-            padding: 0;
-        }
-        .btn-edit-item {
-            background-color: var(--sekunder);
-            color: var(--sekunder-teks);
-        }
-        .btn-hapus-item {
-            background-color: var(--bahaya);
-            color: var(--bahaya-teks);
-        }
-        .kosong {
-            text-align: center;
-            color: var(--redup2);
-            padding: 18px 0;
-            font-size: 14px;
-        }
-        .aksi-bawah {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 12px;
-        }
-        .btn-penuh {
-            grid-column: 1 / -1;
-        }
-        .btn-sekunder {
-            background-color: var(--sekunder);
-            color: var(--sekunder-teks);
-            font-size: 13px;
-            padding: 9px;
-        }
-        .btn-bahaya {
-            background-color: var(--bahaya);
-            color: var(--bahaya-teks);
-            font-size: 13px;
-            padding: 9px;
-        }
-        .btn-lebih {
-            margin-top: 10px;
-        }
-        .catatan {
-            font-size: 13px;
-            color: var(--redup);
-            margin: 0 0 6px;
-            line-height: 1.45;
-        }
-        /* Grafik kategori */
-        .kat-row {
-            margin-bottom: 10px;
-        }
-        .kat-top {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 13px;
-            margin-bottom: 4px;
-        }
-        .kat-nama {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            min-width: 0;
-        }
-        .kat-teks {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex: none;
-        }
-        .kat-nilai {
-            color: var(--redup);
-            white-space: nowrap;
-        }
-        .bar {
-            height: 8px;
-            background-color: var(--garis-lembut);
-            border-radius: 99px;
-            overflow: hidden;
-        }
-        .bar-isi {
-            height: 100%;
-            border-radius: 99px;
-        }
-        /* Grafik tren */
-        .trend {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 6px;
-        }
-        .trend-col {
-            background: none;
-            border: 1px solid transparent;
-            padding: 6px 2px;
-            border-radius: 8px;
-            cursor: pointer;
-            color: var(--redup);
-            font-family: inherit;
-        }
-        .trend-col.aktif {
-            background-color: var(--chip);
-            border-color: var(--garis);
-        }
-        .trend-bars {
-            height: 110px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 4px;
-        }
-        .tb {
-            width: 35%;
-            max-width: 16px;
-            border-radius: 4px 4px 0 0;
-        }
-        .tb.masuk {
-            background-color: var(--masuk);
-        }
-        .tb.keluar {
-            background-color: var(--keluar);
-        }
-        .trend-bulan {
-            font-size: 12px;
-            margin-top: 6px;
-            font-weight: bold;
-            color: var(--teks);
-        }
-        .trend-tahun {
-            font-size: 10px;
-        }
-        .legend {
-            display: flex;
-            gap: 14px;
-            font-size: 12px;
-            color: var(--redup);
-            margin-top: 10px;
-        }
-        .legend[hidden] {
-            display: none;
-        }
-        .legend span {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .legend i {
-            width: 10px;
-            height: 10px;
-            border-radius: 3px;
-            display: inline-block;
-        }
-        .toast {
-            position: fixed;
-            left: 50%;
-            bottom: 20px;
-            transform: translateX(-50%);
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            background-color: #1e293b;
-            color: #f8fafc;
-            border: 1px solid #334155;
-            padding: 10px 14px;
-            border-radius: 10px;
-            max-width: calc(100% - 28px);
-            width: max-content;
-            font-size: 14px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-            z-index: 50;
-        }
-        .toast[hidden] {
-            display: none;
-        }
-        .toast-aksi {
-            background: none;
-            border: none;
-            color: #7dd3fc;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-            padding: 0;
-            font-family: inherit;
-        }
-        footer {
-            text-align: center;
-            font-size: 12px;
-            color: var(--redup2);
-            margin-top: 16px;
-        }
-
-        /* ---------- KANTONG / GEN Z VISUAL REFRESH ---------- */
-        :root {
-            color-scheme: light;
-            --bg: #f6f5fb;
-            --teks: #201d35;
-            --redup: #77748c;
-            --redup2: #9895aa;
-            --kartu: rgba(255, 255, 255, .92);
-            --garis: #e7e4f1;
-            --garis-lembut: #efedf5;
-            --primer: #7665e8;
-            --primer-hover: #6251d2;
-            --input: #fbfaff;
-            --chip: #f3f1fc;
-            --chip-teks: #504b6d;
-            --sekunder: #eeecf7;
-            --sekunder-teks: #4b4667;
-            --bahaya: #fff0f1;
-            --bahaya-teks: #df5267;
-            --masuk: #19a878;
-            --keluar: #ee637b;
-            --bayangan: 0 14px 40px rgba(47, 37, 91, .07);
-            --peringatan-bg: #fff8df;
-            --peringatan-teks: #916b13;
-            --peringatan-garis: #f2df9e;
-        }
-        :root[data-tema="gelap"] {
-            color-scheme: dark;
-            --bg: #11101b;
-            --teks: #f0eef9;
-            --redup: #b0abc5;
-            --redup2: #918ca8;
-            --kartu: rgba(29, 27, 44, .94);
-            --garis: #39354e;
-            --garis-lembut: #302d42;
-            --input: #171522;
-            --chip: #242139;
-            --chip-teks: #d0cbea;
-            --sekunder: #302c46;
-            --sekunder-teks: #eeeafd;
-            --bahaya: #3b202d;
-            --bahaya-teks: #ff9bad;
-            --masuk: #46d6a2;
-            --keluar: #ff8198;
-            --bayangan: 0 16px 42px rgba(0, 0, 0, .25);
-            --peringatan-bg: #382f1a;
-            --peringatan-teks: #f4d77c;
-            --peringatan-garis: #5a4a22;
-        }
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            min-height: 100vh;
-            padding: 42px 22px 56px;
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            letter-spacing: -.01em;
-            background:
-                radial-gradient(ellipse at 8% 4%, rgba(190, 178, 255, .24), transparent 28rem),
-                radial-gradient(ellipse at 94% 22%, rgba(194, 239, 128, .20), transparent 24rem),
-                var(--bg);
-            color: var(--teks);
-            transition: background-color .25s ease, color .25s ease;
-        }
-        :root[data-tema="gelap"] body {
-            background:
-                radial-gradient(ellipse at 8% 4%, rgba(103, 82, 199, .17), transparent 28rem),
-                radial-gradient(ellipse at 94% 22%, rgba(112, 151, 68, .12), transparent 24rem),
-                var(--bg);
-        }
-        .container { width: min(100%, 1080px); max-width: 1080px; margin: 0 auto; }
-        header {
-            position: relative;
-            text-align: left;
-            margin: 0 auto 26px;
-            padding: 0 58px 0 2px;
-            animation: masuk .55s ease both;
-        }
-        .brand-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
-            color: var(--primer);
-            font-size: 10px;
-            font-weight: 850;
-            letter-spacing: .19em;
-        }
-        .brand-kicker::before {
-            content: "";
-            width: 20px;
-            height: 3px;
-            border-radius: 99px;
-            background: #b9e86c;
-        }
-        header h1 {
-            margin: 0 0 8px;
-            font-size: clamp(42px, 6vw, 58px);
-            font-weight: 900;
-            letter-spacing: -4px;
-            line-height: .98;
-        }
-        header h1 .titik { color: #a6d957; }
-        header p { color: var(--redup); font-size: 14px; line-height: 1.6; }
-        .tema-btn {
-            top: 8px;
-            right: 2px;
-            width: 44px;
-            height: 44px;
-            border: 1px solid var(--garis);
-            border-radius: 15px;
-            background: var(--kartu);
-            color: var(--teks);
-            box-shadow: var(--bayangan);
-            transition: transform .2s ease, border-color .2s ease;
-        }
-        .tema-btn:hover { transform: translateY(-2px) rotate(8deg); border-color: var(--primer); }
-        .banner {
-            border-radius: 16px;
-            padding: 13px 16px;
-            margin-bottom: 18px;
-            box-shadow: var(--bayangan);
-        }
-        .banner-btn { border-radius: 10px; padding: 8px 12px; }
-        .card {
-            position: relative;
-            min-width: 0;
-            padding: 23px;
-            margin-bottom: 18px;
-            border: 1px solid var(--garis);
-            border-radius: 22px;
-            background: var(--kartu);
-            box-shadow: var(--bayangan);
-            backdrop-filter: blur(12px);
-            animation: naik .5s ease both;
-        }
-        .saldo-utama {
-            overflow: hidden;
-            padding: 28px 30px;
-            border: 0;
-            border-radius: 26px;
-            text-align: left;
-            color: #fff;
-            background: linear-gradient(120deg, #30265f 0%, #51429a 58%, #7665dc 100%);
-            box-shadow: 0 20px 48px rgba(76, 61, 151, .22);
-        }
-        .saldo-utama::before, .saldo-utama::after {
-            content: "";
-            position: absolute;
-            pointer-events: none;
-            border-radius: 50%;
-        }
-        .saldo-utama::before {
-            width: 270px;
-            height: 270px;
-            right: -70px;
-            top: -150px;
-            border: 1px solid rgba(255,255,255,.17);
-            box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
-        }
-        .saldo-utama::after {
-            content: "✦ YOUR MONEY, YOUR RULES";
-            right: 26px;
-            bottom: 23px;
-            color: rgba(255,255,255,.58);
-            font-size: 9px;
-            font-weight: 800;
-            letter-spacing: .16em;
-        }
-        .saldo-utama small { color: #d8d3ff; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-        .saldo-utama h2 {
-            position: relative;
-            z-index: 1;
-            margin: 8px 0 23px;
-            font-size: clamp(34px, 5vw, 48px);
-            font-weight: 850;
-            letter-spacing: -2px;
-            overflow-wrap: anywhere;
-        }
-        .periode-baris { position: relative; z-index: 1; max-width: 420px; margin-bottom: 13px; }
-        .periode-baris label { color: #d8d3ff; font-weight: 600; }
-        .periode-baris select {
-            border-radius: 10px;
-            border-color: rgba(255,255,255,.23);
-            background: rgba(255,255,255,.11);
-        }
-        .ringkasan { position: relative; z-index: 1; max-width: 560px; gap: 12px; }
-        .ringkasan-box {
-            padding: 13px 15px;
-            border: 1px solid rgba(255,255,255,.12);
-            border-radius: 15px;
-            background: rgba(255,255,255,.10);
-            backdrop-filter: blur(8px);
-        }
-        .ringkasan-box span { color: #dedaff; font-size: 11px; font-weight: 650; }
-        .angka-masuk, .angka-keluar { font-size: 16px; font-weight: 800; }
-        .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 18px; align-items: start; }
-        .dashboard-grid > .card { height: 100%; }
-        .card h3 { margin: 0 0 17px; font-size: 17px; font-weight: 850; letter-spacing: -.04em; }
-        .card h4 { margin: 20px 0 11px; color: var(--redup); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-        .card h4 .sub { font-weight: 600; letter-spacing: 0; text-transform: none; }
-        label { margin-bottom: 7px; color: var(--redup); font-size: 12px; font-weight: 700; }
-        .form-group { margin-bottom: 13px; }
-        input, select {
-            min-height: 44px;
-            padding: 11px 13px;
-            border: 1px solid var(--garis);
-            border-radius: 12px;
-            background: var(--input);
-            color: var(--teks);
-            font-size: 13px;
-            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
-        }
-        input::placeholder { color: var(--redup2); }
-        input:focus, select:focus {
-            border-color: var(--primer);
-            box-shadow: 0 0 0 4px rgba(118, 101, 232, .12);
-        }
-        .error-msg { min-height: 17px; }
-        .btn {
-            min-height: 45px;
-            border-radius: 13px;
-            font-size: 13px;
-            font-weight: 800;
-            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-        }
-        .btn:hover { transform: translateY(-2px); }
-        .btn-primary {
-            color: #201d35;
-            background: #c7ef75;
-            box-shadow: 0 8px 18px rgba(158, 205, 82, .18);
-        }
-        .btn-primary:hover { background: #b8e65d; }
-        .btn-sekunder { border: 1px solid var(--garis); border-radius: 11px; }
-        .btn-bahaya { border-radius: 11px; }
-        .riwayat-card { padding-bottom: 20px; }
-        .riwayat-header { align-items: center; margin-bottom: 16px; }
-        .filter-grup { padding: 4px; border: 1px solid var(--garis); border-radius: 12px; background: var(--input); }
-        .filter-btn {
-            padding: 7px 12px;
-            border: 0;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 750;
-            transition: background .2s ease, color .2s ease;
-        }
-        .filter-btn.aktif { color: #fff; background: var(--primer); border-color: var(--primer); }
-        #cari { margin-bottom: 5px; }
-        .item { padding: 14px 5px; }
-        .item-judul { font-size: 13px; font-weight: 800; }
-        .item-meta { margin-top: 4px; font-size: 11px; }
-        .nominal-masuk, .nominal-keluar { font-size: 13px; font-weight: 850; }
-        .btn-ikon { width: 30px; height: 30px; border-radius: 9px; transition: transform .15s ease; }
-        .btn-ikon:hover { transform: scale(1.08); }
-        .kat-row { margin-bottom: 14px; }
-        .kat-top { font-size: 11px; font-weight: 650; }
-        .bar { height: 9px; border-radius: 99px; }
-        .bar-isi { border-radius: 99px; }
-        .trend { gap: 8px; }
-        .trend-col { border-radius: 12px; }
-        .trend-bars { height: 105px; }
-        .trend-bulan { font-size: 11px; }
-        .trend-tahun { color: var(--redup2); }
-        .aksi-bawah { gap: 9px; }
-        .catatan { color: var(--redup); font-size: 12px; line-height: 1.65; }
-        footer { margin-top: 24px; font-size: 11px; letter-spacing: .02em; }
-        .toast { border-radius: 14px; padding: 12px 16px; box-shadow: 0 16px 40px rgba(0,0,0,.22); }
-        .toast-aksi { color: #c7ef75; }
-        .kosong { padding: 25px 10px; border: 1px dashed var(--garis); border-radius: 14px; font-size: 12px; }
-        @keyframes naik { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes masuk { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        /* ---------- MONTHLY BUDGET ---------- */
-        .budget-card { overflow: hidden; }
-        .budget-head {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 18px;
-            margin-bottom: 19px;
-        }
-        .budget-kicker {
-            display: inline-block;
-            margin-bottom: 7px;
-            color: var(--primer);
-            font-size: 9px;
-            font-weight: 900;
-            letter-spacing: .16em;
-        }
-        .budget-head h3 { margin: 0 0 5px; }
-        .budget-head p { margin: 0; color: var(--redup); font-size: 12px; line-height: 1.55; }
-        .budget-month { flex: 0 0 190px; }
-        .budget-month label { margin-bottom: 6px; }
-        .budget-month input { min-height: 42px; }
-        .budget-stats {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-        .budget-stat {
-            min-width: 0;
-            padding: 14px;
-            border: 1px solid var(--garis);
-            border-radius: 15px;
-            background: var(--input);
-        }
-        .budget-stat span { display: block; margin-bottom: 7px; color: var(--redup); font-size: 10px; font-weight: 750; }
-        .budget-stat strong { display: block; overflow-wrap: anywhere; color: var(--teks); font-size: clamp(13px, 2vw, 17px); font-weight: 900; letter-spacing: -.035em; }
-        .budget-summary { padding: 15px; border-radius: 16px; background: var(--chip); margin-bottom: 19px; }
-        .budget-summary-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px; }
-        .budget-summary-top strong { font-size: 12px; }
-        .budget-summary-top span { color: var(--redup); font-size: 11px; font-weight: 800; }
-        .budget-track { height: 11px; overflow: hidden; border-radius: 99px; background: var(--garis); }
-        .budget-track-fill { width: 0; height: 100%; border-radius: inherit; background: #9ed45c; transition: width .3s ease, background .2s ease; }
-        .budget-track-fill.warning { background: #e8ad45; }
-        .budget-track-fill.danger { background: #ed637b; }
-        .budget-summary-note { margin: 9px 0 0; color: var(--redup); font-size: 11px; line-height: 1.5; }
-        .budget-form-title { margin: 0 0 10px; font-size: 12px; font-weight: 850; }
-        .budget-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 145px; gap: 10px; align-items: end; }
-        .budget-form .form-group { margin: 0; }
-        .budget-form .btn { min-height: 44px; }
-        .budget-error { min-height: 17px; margin: 7px 0 0; color: var(--bahaya-teks); font-size: 11px; }
-        .budget-list-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 20px 0 9px; }
-        .budget-list-head h4 { margin: 0; }
-        .budget-list-head span { color: var(--redup2); font-size: 10px; }
-        .budget-list { display: grid; gap: 9px; }
-        .budget-item { padding: 14px; border: 1px solid var(--garis); border-radius: 15px; background: var(--kartu); }
-        .budget-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-        .budget-item-name { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 12px; font-weight: 850; }
-        .budget-item-name .dot { width: 9px; height: 9px; }
-        .budget-item-amount { text-align: right; white-space: nowrap; }
-        .budget-item-amount strong { display: block; font-size: 12px; font-weight: 900; }
-        .budget-item-amount span { display: block; margin-top: 3px; color: var(--redup); font-size: 10px; }
-        .budget-item-track { height: 8px; margin: 11px 0 7px; overflow: hidden; border-radius: 99px; background: var(--garis-lembut); }
-        .budget-item-track > div { height: 100%; width: 0; border-radius: inherit; background: #9ed45c; }
-        .budget-item-track > div.warning { background: #e8ad45; }
-        .budget-item-track > div.danger { background: #ed637b; }
-        .budget-item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .budget-item-status { color: var(--redup); font-size: 10px; font-weight: 750; }
-        .budget-item-status.warning { color: #c18a2d; }
-        .budget-item-status.danger { color: var(--bahaya-teks); }
-        .budget-item-actions { display: flex; gap: 6px; }
-        .budget-item-actions button { min-height: 27px; padding: 5px 9px; border: 1px solid var(--garis); border-radius: 8px; background: var(--chip); color: var(--chip-teks); font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; }
-        .budget-item-actions button:last-child { color: var(--bahaya-teks); }
-        .budget-empty { padding: 22px 14px; border: 1px dashed var(--garis); border-radius: 14px; color: var(--redup); text-align: center; font-size: 12px; line-height: 1.6; }
-        .budget-unassigned { margin: 11px 0 0; color: var(--redup2); font-size: 10px; line-height: 1.5; }
-        /* ---------- FINANCIAL INSIGHTS ---------- */
-        .insight-panel {
-            padding: 18px;
-            margin: 4px 0 22px;
-            border: 1px solid var(--garis);
-            border-radius: 19px;
-            background: linear-gradient(125deg, rgba(118,101,232,.075), rgba(199,239,117,.10));
-        }
-        .insight-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
-        .insight-kicker { display: block; margin-bottom: 5px; color: var(--primer); font-size: 9px; font-weight: 900; letter-spacing: .16em; }
-        .insight-head h4 { margin: 0 0 5px !important; color: var(--teks) !important; font-size: 15px !important; letter-spacing: -.035em !important; text-transform: none !important; }
-        .insight-head p { margin: 0; color: var(--redup); font-size: 11px; line-height: 1.5; }
-        .insight-period-chip { flex: none; padding: 6px 9px; border: 1px solid var(--garis); border-radius: 99px; background: var(--kartu); color: var(--redup); font-size: 9px; font-weight: 850; }
-        .insight-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
-        .insight-stat { min-width: 0; padding: 13px; border: 1px solid var(--garis); border-radius: 14px; background: var(--kartu); }
-        .insight-stat-label { display: block; min-height: 27px; color: var(--redup); font-size: 9px; font-weight: 800; line-height: 1.4; }
-        .insight-stat-value { display: block; margin-top: 6px; overflow-wrap: anywhere; color: var(--teks); font-size: clamp(13px, 1.7vw, 17px); font-weight: 900; letter-spacing: -.035em; }
-        .insight-stat-value.category { font-size: clamp(12px, 1.5vw, 15px); }
-        .insight-stat-caption { display: block; margin-top: 5px; color: var(--redup2); font-size: 9px; line-height: 1.45; }
-        .insight-stat-value.good { color: var(--masuk); }
-        .insight-stat-value.bad { color: var(--keluar); }
-        .insight-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
-        .insight-note { padding: 12px; border-radius: 13px; background: var(--kartu); border: 1px solid var(--garis-lembut); }
-        .insight-note strong { display: block; margin-bottom: 5px; color: var(--teks); font-size: 10px; font-weight: 900; }
-        .insight-note p { margin: 0; color: var(--redup); font-size: 10px; line-height: 1.55; overflow-wrap: anywhere; }
-        .insight-empty { grid-column: 1 / -1; padding: 13px; border: 1px dashed var(--garis); border-radius: 13px; color: var(--redup); font-size: 11px; line-height: 1.55; }
-        @media (max-width: 760px) {
-            .insight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .insight-notes { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 420px) {
-            .insight-panel { padding: 13px; }
-            .insight-stat { padding: 11px; }
-            .insight-head { flex-direction: column; }
-        }
-        @media (max-width: 760px) {
-            .budget-head { flex-direction: column; }
-            .budget-month { flex: 0 0 auto; width: min(100%, 230px); }
-        }
-        @media (max-width: 480px) {
-            .budget-stats { grid-template-columns: 1fr 1fr; }
-            .budget-stat:last-child { grid-column: 1 / -1; }
-            .budget-form { grid-template-columns: 1fr 1fr; }
-            .budget-form .btn { grid-column: 1 / -1; }
-            .budget-item { padding: 12px; }
-        }
-
-        @media (max-width: 760px) {
-            body { padding: 28px 14px 40px; }
-            .dashboard-grid { grid-template-columns: 1fr; gap: 0; }
-            header { margin-bottom: 21px; }
-            .saldo-utama { padding: 24px 20px; }
-            .saldo-utama::after { right: 17px; bottom: 16px; font-size: 8px; }
-            .card { padding: 19px; border-radius: 19px; }
-            .riwayat-header { align-items: flex-start; }
-        }
-        @media (max-width: 480px) {
-            body { padding: 22px 11px 34px; }
-            header { padding-right: 52px; }
-            header h1 { font-size: 45px; }
-            header p { max-width: 270px; font-size: 12px; }
-            .tema-btn { width: 40px; height: 40px; }
-            .card { padding: 16px; margin-bottom: 13px; }
-            .saldo-utama { padding: 21px 17px; }
-            .saldo-utama h2 { font-size: 34px; margin-bottom: 18px; }
-            .ringkasan { gap: 8px; }
-            .ringkasan-box { padding: 11px; }
-            .angka-masuk, .angka-keluar { font-size: 13px; }
-            .form-row { gap: 8px; }
-            .filter-grup { gap: 2px; }
-            .filter-btn { padding: 7px 9px; }
-            .item { align-items: flex-start; }
-            .item-kanan { flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
-            .nominal-masuk, .nominal-keluar { width: 100%; text-align: right; }
-            .aksi-bawah { gap: 7px; }
-            .trend { gap: 2px; }
-            .trend-bars { height: 86px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-        }
-
-
-        /* ---------- SAVING GOALS ---------- */
-        .goals-card { overflow: hidden; }
-        .goals-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
-        .goals-kicker { display: inline-block; margin-bottom: 7px; color: var(--primer); font-size: 9px; font-weight: 900; letter-spacing: .17em; }
-        .goals-head h3 { margin: 0 0 6px; }
-        .goals-head p { max-width: 590px; margin: 0; color: var(--redup); font-size: 12px; line-height: 1.6; }
-        .goals-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 17px 0; }
-        .goals-overview-item { min-width: 0; padding: 14px; border: 1px solid var(--garis); border-radius: 15px; background: var(--chip); }
-        .goals-overview-item span { display: block; margin-bottom: 7px; color: var(--redup); font-size: 10px; font-weight: 750; }
-        .goals-overview-item strong { display: block; color: var(--teks); font-size: clamp(13px, 2vw, 17px); font-weight: 900; overflow-wrap: anywhere; }
-        .goals-total-progress { padding: 15px; margin-bottom: 19px; border-radius: 16px; background: linear-gradient(120deg, rgba(118,101,232,.10), rgba(199,239,117,.16)); border: 1px solid var(--garis); }
-        .goals-total-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
-        .goals-total-top strong { font-size: 12px; }
-        .goals-total-top span { color: var(--redup); font-size: 11px; font-weight: 850; }
-        .goals-total-track { height: 11px; overflow: hidden; border-radius: 99px; background: var(--garis); }
-        .goals-total-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #7665e8, #a6d957); transition: width .3s ease; }
-        .goals-form-title { margin: 0 0 10px; font-size: 12px; font-weight: 850; }
-        .goals-form { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) minmax(140px, .7fr) 150px; gap: 10px; align-items: end; }
-        .goals-form .form-group { min-width: 0; margin: 0; }
-        .goals-form .btn { min-height: 44px; }
-        .goals-form-actions { display: flex; gap: 7px; }
-        .goals-form-actions .btn { flex: 1; padding-left: 8px; padding-right: 8px; }
-        .goals-error { min-height: 17px; margin: 7px 0 0; color: var(--bahaya-teks); font-size: 11px; }
-        .goals-note { margin: 8px 0 0; color: var(--redup2); font-size: 10px; line-height: 1.55; }
-        .goals-list-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 20px 0 9px; }
-        .goals-list-head h4 { margin: 0; }
-        .goals-list-head span { color: var(--redup2); font-size: 10px; }
-        .goals-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-        .goal-item { min-width: 0; padding: 15px; border: 1px solid var(--garis); border-radius: 17px; background: var(--kartu); }
-        .goal-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .goal-item-name { min-width: 0; }
-        .goal-item-name strong { display: block; overflow-wrap: anywhere; font-size: 13px; font-weight: 900; }
-        .goal-item-name span { display: block; margin-top: 4px; color: var(--redup2); font-size: 10px; }
-        .goal-status { flex: none; padding: 5px 8px; border-radius: 99px; background: rgba(166,217,87,.18); color: #648b25; font-size: 9px; font-weight: 900; }
-        :root[data-tema="gelap"] .goal-status { color: #c0e982; }
-        .goal-status.done { background: rgba(118,101,232,.15); color: var(--primer); }
-        .goal-progress-line { display: flex; justify-content: space-between; gap: 8px; margin: 15px 0 7px; color: var(--redup); font-size: 10px; font-weight: 800; }
-        .goal-progress-track { height: 9px; overflow: hidden; border-radius: 99px; background: var(--garis-lembut); }
-        .goal-progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7665e8, #a6d957); transition: width .3s ease; }
-        .goal-amounts { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: 10px; }
-        .goal-amounts span { display: block; color: var(--redup2); font-size: 9px; }
-        .goal-amounts strong { display: block; margin-top: 3px; font-size: 11px; font-weight: 900; overflow-wrap: anywhere; }
-        .goal-remaining { text-align: right; }
-        .goal-deposit-form { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 7px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--garis-lembut); }
-        .goal-deposit-form input { min-height: 38px; padding: 8px 10px; font-size: 11px; }
-        .goal-deposit-form button { min-height: 38px; padding: 7px 9px; border: 0; border-radius: 10px; background: var(--sekunder); color: var(--sekunder-teks); font-size: 10px; font-weight: 850; cursor: pointer; }
-        .goal-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 9px; }
-        .goal-actions button { min-height: 27px; padding: 5px 9px; border: 1px solid var(--garis); border-radius: 8px; background: var(--chip); color: var(--chip-teks); font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; }
-        .goal-actions button:last-child { color: var(--bahaya-teks); }
-        .goal-empty { grid-column: 1 / -1; padding: 23px 14px; border: 1px dashed var(--garis); border-radius: 14px; color: var(--redup); text-align: center; font-size: 12px; line-height: 1.65; }
-        @media (max-width: 760px) {
-            .goals-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-            .goals-form-actions { grid-column: 1 / -1; }
-        }
-        @media (max-width: 560px) {
-            .goals-overview { grid-template-columns: 1fr 1fr; }
-            .goals-overview-item:last-child { grid-column: 1 / -1; }
-            .goals-list { grid-template-columns: 1fr; }
-            .goal-item { padding: 13px; }
-            .goal-deposit-form { grid-template-columns: minmax(0, 1fr) 104px; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Catatan keuangan harian sederhana tanpa login, multi-dompet, budget, saving goals, dan jalan offline.">
+    <meta name="theme-color" content="#51429a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="kantong.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="kantong. — Catatan Keuangan Harian">
+    <meta property="og:description" content="Catat duit tanpa ribet. Multi-dompet, budget, saving goals, gratis, tanpa login, dan bisa jalan offline.">
+    <meta property="og:image" content="https://muhirwansaputra07-cpu.github.io/kantong/icon-512.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 </head>
 <body>
     <div class="container">
@@ -1112,6 +62,169 @@
                     <div class="angka-keluar" id="totalKeluar">Rp 0</div>
                 </div>
             </div>
+            <p class="saldo-note" id="saldoAwalHint" hidden></p>
+        </section>
+
+        <div class="dashboard-grid">
+            <section class="card" id="kartuForm">
+                <h3 id="judulForm">Tambah Transaksi</h3>
+                <form id="formTransaksi" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jenis">Jenis</label>
+                            <select id="jenis">
+                                <option value="keluar">Pengeluaran</option>
+                                <option value="masuk">Pemasukan</option>
+                                <option value="transfer">Transfer Antar Dompet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggal">Tanggal</label>
+                            <input type="date" id="tanggal" min="2000-01-01" max="2100-12-31">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dompet" id="labelDompet">Dompet / Akun</label>
+                            <select id="dompet"></select>
+                        </div>
+                        <div class="form-group" id="grupKeDompet" hidden>
+                            <label for="keDompet">Ke dompet</label>
+                            <select id="keDompet"></select>
+                        </div>
+                        <div class="form-group" id="grupKategori">
+                            <label for="kategori">Kategori</label>
+                            <select id="kategori"></select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nominal">Nominal (Rp)</label>
+                            <input type="text" id="nominal" inputmode="numeric" autocomplete="off" placeholder="Contoh: 25.000">
+                        </div>
+                        <div class="form-group" id="grupBiayaAdmin" hidden>
+                            <label for="biayaAdmin">Biaya admin <span class="sub">(opsional)</span></label>
+                            <input type="text" id="biayaAdmin" inputmode="numeric" autocomplete="off" placeholder="0">
+                        </div>
+                    </div>
+                    <p class="transfer-hint" id="transferHint" hidden>Nominal transfer tidak dihitung sebagai pemasukan atau pengeluaran. Jika biaya admin diisi, biaya tersebut dicatat sebagai pengeluaran kategori <strong>Biaya Admin</strong>.</p>
+                    <div class="form-group">
+                        <label for="keterangan" id="labelKeterangan">Keterangan</label>
+                        <input type="text" id="keterangan" maxlength="100" autocomplete="off" placeholder="Contoh: Makan siang, Uang saku...">
+                    </div>
+                    <p class="error-msg" id="errorMsg" role="alert"></p>
+                    <div class="form-aksi" id="formAksi">
+                        <button type="submit" class="btn btn-primary" id="btnSimpan">+ Simpan Transaksi</button>
+                        <button type="button" class="btn btn-sekunder" id="btnBatalEdit" hidden>Batal</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card wallets-card" id="walletsCard" aria-labelledby="judulWallets">
+                <div class="wallets-head">
+                    <div>
+                        <span class="wallets-kicker">MULTI-WALLET</span>
+                        <h3 id="judulWallets">Dompet & Akun</h3>
+                        <p>Pantau saldo Tunai, Bank, & E-Wallet secara otomatis.</p>
+                    </div>
+                    <span class="wallets-count" id="jumlahDompet">0 dompet</span>
+                </div>
+
+                <div class="wallets-grid" id="daftarDompet"></div>
+
+                <h4 class="wallet-form-title" id="judulFormDompet">Tambah dompet baru</h4>
+                <form class="wallet-form" id="formDompet" novalidate>
+                    <div class="form-group">
+                        <label for="namaDompet">Nama dompet</label>
+                        <input type="text" id="namaDompet" maxlength="40" autocomplete="off" placeholder="Contoh: Mandiri, OVO">
+                    </div>
+                    <div class="form-group">
+                        <label for="tipeDompet">Tipe</label>
+                        <select id="tipeDompet">
+                            <option value="tunai">Tunai</option>
+                            <option value="bank">Bank</option>
+                            <option value="ewallet">E-Wallet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="saldoAwalDompet">Saldo awal (Rp)</label>
+                        <input type="text" id="saldoAwalDompet" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="0">
+                    </div>
+                    <div class="wallet-form-actions">
+                        <button type="submit" class="btn btn-primary" id="btnSimpanDompet">+ Tambah</button>
+                        <button type="button" class="btn btn-sekunder" id="btnBatalDompet" hidden>Batal</button>
+                    </div>
+                </form>
+                <p class="wallet-error" id="errorDompet" role="alert"></p>
+            </section>
+        </div>
+
+        <section class="card riwayat-card">
+            <div class="riwayat-header">
+                <h3>Riwayat Transaksi</h3>
+                <div class="filter-grup">
+                    <button type="button" class="filter-btn aktif" data-filter="semua" aria-pressed="true">Semua</button>
+                    <button type="button" class="filter-btn" data-filter="masuk" aria-pressed="false">Masuk</button>
+                    <button type="button" class="filter-btn" data-filter="keluar" aria-pressed="false">Keluar</button>
+                    <button type="button" class="filter-btn" data-filter="transfer" aria-pressed="false">Transfer</button>
+                </div>
+            </div>
+
+            <div class="riwayat-tools">
+                <input type="search" id="cari" placeholder="Cari keterangan, kategori, atau dompet..." aria-label="Cari transaksi" autocomplete="off">
+                <select id="filterDompet" aria-label="Filter berdasarkan dompet"></select>
+            </div>
+            <p class="info-daftar" id="infoDaftar"></p>
+
+            <ul class="list-transaksi" id="listTransaksi"></ul>
+
+            <button type="button" class="btn btn-sekunder btn-lebih" id="btnLebih" hidden>Tampilkan lebih banyak</button>
+            <button type="button" class="btn btn-sekunder btn-export" id="btnExport">Export Excel / CSV (0 transaksi)</button>
+        </section>
+
+        <section class="card">
+            <h3>Laporan & Insight</h3>
+            <section class="insight-panel" aria-labelledby="judulInsight" aria-live="polite">
+                <div class="insight-head">
+                    <div>
+                        <span class="insight-kicker">YOUR MONEY, DECODED</span>
+                        <h4 id="judulInsight">Insight Keuangan</h4>
+                        <p id="insightSubtitle">Ringkasan kebiasaan keuangan berdasarkan periode yang dipilih.</p>
+                    </div>
+                    <span class="insight-period-chip" id="insightPeriod">Periode aktif</span>
+                </div>
+                <div class="insight-grid">
+                    <div class="insight-stat">
+                        <span class="insight-stat-label">Rata-rata pengeluaran / hari</span>
+                        <strong class="insight-stat-value" id="insightDailyAvg">Rp 0</strong>
+                        <span class="insight-stat-caption" id="insightDailyCaption">Belum ada pengeluaran</span>
+                    </div>
+                    <div class="insight-stat">
+                        <span class="insight-stat-label">Kategori paling banyak</span>
+                        <strong class="insight-stat-value category" id="insightTopCategory">—</strong>
+                        <span class="insight-stat-caption" id="insightTopCaption">Belum ada data kategori</span>
+                    </div>
+                    <div class="insight-stat">
+                        <span class="insight-stat-label">Rasio sisa pemasukan</span>
+                        <strong class="insight-stat-value" id="insightSavingRate">—</strong>
+                        <span class="insight-stat-caption" id="insightSavingCaption">Menunggu data pemasukan</span>
+                    </div>
+                    <div class="insight-stat">
+                        <span class="insight-stat-label">Pengeluaran vs bulan lalu</span>
+                        <strong class="insight-stat-value" id="insightComparison">—</strong>
+                        <span class="insight-stat-caption" id="insightComparisonCaption">Pilih periode bulanan</span>
+                    </div>
+                </div>
+                <div class="insight-notes" id="insightNotes"></div>
+            </section>
+            <h4>Pengeluaran per Kategori — <span class="sub" id="labelKategori"></span></h4>
+            <div id="laporanKategori"></div>
+            <h4>Tren 6 Bulan Terakhir <span class="sub">(ketuk bulan untuk melihat detailnya)</span></h4>
+            <div id="laporanTren"></div>
+            <div class="legend" id="legendTren" hidden>
+                <span><i class="legend-masuk"></i>Pemasukan</span>
+                <span><i class="legend-keluar"></i>Pengeluaran</span>
+            </div>
         </section>
 
         <section class="card budget-card" id="budgetCard" aria-labelledby="judulBudget">
@@ -1124,6 +237,7 @@
                 <div class="budget-month">
                     <label for="bulanAnggaran">Periode anggaran</label>
                     <input type="month" id="bulanAnggaran">
+                    <button type="button" class="btn btn-copy-budget" id="btnSalinAnggaran">Salin dari bulan lalu</button>
                 </div>
             </div>
 
@@ -1175,7 +289,6 @@
             <div class="budget-list" id="daftarAnggaran"></div>
         </section>
 
-
         <section class="card goals-card" id="goalsCard" aria-labelledby="judulGoals">
             <div class="goals-head">
                 <div>
@@ -1211,4 +324,65 @@
             </div>
 
             <h4 class="goals-form-title" id="judulFormTarget">Buat target tabungan baru</h4>
-            <form class="goals-form" id="formTargetTabungan"... (83 KB left)
+            <form class="goals-form" id="formTargetTabungan" novalidate>
+                <div class="form-group">
+                    <label for="namaTarget">Nama target</label>
+                    <input type="text" id="namaTarget" maxlength="60" autocomplete="off" placeholder="Contoh: Laptop baru">
+                </div>
+                <div class="form-group">
+                    <label for="nominalTarget">Nominal target (Rp)</label>
+                    <input type="text" id="nominalTarget" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="10.000.000">
+                </div>
+                <div class="form-group">
+                    <label for="tenggatTarget">Target waktu <span class="sub">(opsional)</span></label>
+                    <input type="month" id="tenggatTarget">
+                </div>
+                <div class="goals-form-actions">
+                    <button type="submit" class="btn btn-primary" id="btnSimpanTarget">+ Buat Target</button>
+                    <button type="button" class="btn btn-sekunder" id="btnBatalTarget" hidden>Batal</button>
+                </div>
+            </form>
+            <p class="goals-error" id="errorTarget" role="alert"></p>
+            <p class="goals-note">Catatan: setoran di sini dicatat sebagai progres target tabungan dan tidak otomatis mengurangi saldo utama atau membuat transaksi baru.</p>
+
+            <div class="goals-list-head">
+                <h4>Target tabunganmu</h4>
+                <span id="jumlahTargetTabungan">0 target</span>
+            </div>
+            <div class="goals-list" id="daftarTargetTabungan"></div>
+        </section>
+
+        <section class="card">
+            <h3>Cadangan Data</h3>
+            <p class="catatan">Data tersimpan di browser perangkat ini. Jika cache/data browser dihapus atau kamu pindah perangkat, data bisa hilang. Unduh backup secara berkala, lalu pulihkan lewat tombol Restore.</p>
+            <p class="catatan" id="infoBackup"></p>
+            <div class="aksi-bawah">
+                <button type="button" class="btn btn-sekunder" id="btnBackup">Backup (JSON)</button>
+                <button type="button" class="btn btn-sekunder" id="btnRestore">Restore</button>
+                <button type="button" class="btn btn-bahaya btn-penuh" id="btnReset">Hapus Semua</button>
+            </div>
+            <input type="file" id="inputRestore" accept=".json,application/json" hidden>
+        </section>
+
+        <footer>
+            Data tersimpan pribadi di perangkatmu. Dibuat oleh Irwan.
+        </footer>
+    </div>
+
+    <button type="button" class="fab-catat" id="btnFabCatat" aria-label="Lompat ke form tambah transaksi">+ Catat</button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+        <span id="toastPesan"></span>
+        <button type="button" class="toast-aksi" id="toastAksi" hidden></button>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("./sw.js").catch(function () {});
+            });
+        }
+    </script>
+</body>
+</html>
