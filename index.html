@@ -4,6 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>kantong — money tracker tanpa ribet</title>
+    <meta name="description" content="Catatan keuangan harian sederhana tanpa login, multi-dompet, budget, saving goals, dan jalan offline.">
+    <meta name="theme-color" content="#51429a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="kantong.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://muhirwansaputra07-cpu.github.io/kantongku/">
+    <meta property="og:title" content="kantong. — Catatan Keuangan Harian">
+    <meta property="og:description" content="Catat duit tanpa ribet. Multi-dompet, budget, saving goals, gratis, tanpa login, dan bisa jalan offline.">
+    <meta property="og:image" content="https://muhirwansaputra07-cpu.github.io/kantongku/icon-512.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
     <script>
         (function () {
             try {
@@ -16,20 +31,6 @@
         })();
     </script>
     <link rel="stylesheet" href="style.css">
-    <meta name="description" content="Catatan keuangan harian sederhana tanpa login, multi-dompet, budget, saving goals, dan jalan offline.">
-    <meta name="theme-color" content="#51429a">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="kantong.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="kantong. — Catatan Keuangan Harian">
-    <meta property="og:description" content="Catat duit tanpa ribet. Multi-dompet, budget, saving goals, gratis, tanpa login, dan bisa jalan offline.">
-    <meta property="og:image" content="https://muhirwansaputra07-cpu.github.io/kantong/icon-512.png">
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 </head>
 <body>
     <div class="container">
@@ -45,324 +46,347 @@
             <button type="button" class="banner-btn" id="btnBannerBackup">Backup sekarang</button>
         </div>
 
-        <section class="card saldo-utama">
-            <small>Saldo Saat Ini</small>
-            <h2 id="totalSaldo">Rp 0</h2>
-            <div class="periode-baris">
-                <label for="periode">Ringkasan periode</label>
-                <select id="periode"></select>
-            </div>
-            <div class="ringkasan">
-                <div class="ringkasan-box">
-                    <span>Pemasukan</span>
-                    <div class="angka-masuk" id="totalMasuk">Rp 0</div>
+        <!-- TAB 1: BERANDA -->
+        <div class="tab-panel" data-tab-panel="beranda">
+            <section class="card saldo-utama">
+                <div class="saldo-head">
+                    <small>Saldo Saat Ini</small>
+                    <button type="button" class="eye-btn" id="btnSembunyiSaldo" aria-label="Sembunyikan saldo" title="Sembunyikan/tampilkan saldo">👁️</button>
                 </div>
-                <div class="ringkasan-box">
-                    <span>Pengeluaran</span>
-                    <div class="angka-keluar" id="totalKeluar">Rp 0</div>
+                <h2 id="totalSaldo">Rp 0</h2>
+                <div class="periode-baris">
+                    <label for="periode">Ringkasan periode</label>
+                    <select id="periode"></select>
                 </div>
-            </div>
-            <p class="saldo-note" id="saldoAwalHint" hidden></p>
-        </section>
+                <div class="ringkasan">
+                    <div class="ringkasan-box">
+                        <span>Pemasukan</span>
+                        <div class="angka-masuk" id="totalMasuk">Rp 0</div>
+                    </div>
+                    <div class="ringkasan-box">
+                        <span>Pengeluaran</span>
+                        <div class="angka-keluar" id="totalKeluar">Rp 0</div>
+                    </div>
+                </div>
+                <div class="daily-chips" id="hariIniBaris">
+                    <span class="daily-chip">Hari ini keluar: <strong id="hariIniKeluar">Rp 0</strong></span>
+                    <span class="daily-chip safe" id="batasHarianBox" hidden><span id="batasHarianAman"></span></span>
+                </div>
+                <p class="saldo-note" id="saldoAwalHint" hidden></p>
+            </section>
 
-        <div class="dashboard-grid">
-            <section class="card" id="kartuForm">
-                <h3 id="judulForm">Tambah Transaksi</h3>
-                <form id="formTransaksi" novalidate>
-                    <div class="form-row">
+            <div class="dashboard-grid">
+                <section class="card" id="kartuForm">
+                    <h3 id="judulForm">Tambah Transaksi</h3>
+                    <form id="formTransaksi" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jenis">Jenis</label>
+                                <select id="jenis">
+                                    <option value="keluar">Pengeluaran</option>
+                                    <option value="masuk">Pemasukan</option>
+                                    <option value="transfer">Transfer Antar Dompet</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tanggal">Tanggal</label>
+                                <input type="date" id="tanggal" min="2000-01-01" max="2100-12-31">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dompet" id="labelDompet">Dompet / Akun</label>
+                                <select id="dompet"></select>
+                            </div>
+                            <div class="form-group" id="grupKeDompet" hidden>
+                                <label for="keDompet">Ke dompet</label>
+                                <select id="keDompet"></select>
+                            </div>
+                            <div class="form-group" id="grupKategori">
+                                <label for="kategori">Kategori</label>
+                                <select id="kategori"></select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nominal">Nominal (Rp)</label>
+                                <input type="text" id="nominal" inputmode="numeric" autocomplete="off" placeholder="Contoh: 25.000">
+                            </div>
+                            <div class="form-group" id="grupBiayaAdmin" hidden>
+                                <label for="biayaAdmin">Biaya admin <span class="sub">(opsional)</span></label>
+                                <input type="text" id="biayaAdmin" inputmode="numeric" autocomplete="off" placeholder="0">
+                            </div>
+                        </div>
+                        <p class="transfer-hint" id="transferHint" hidden>Nominal transfer tidak dihitung sebagai pemasukan atau pengeluaran. Jika biaya admin diisi, biaya tersebut dicatat sebagai pengeluaran kategori <strong>Biaya Admin</strong>.</p>
                         <div class="form-group">
-                            <label for="jenis">Jenis</label>
-                            <select id="jenis">
-                                <option value="keluar">Pengeluaran</option>
-                                <option value="masuk">Pemasukan</option>
-                                <option value="transfer">Transfer Antar Dompet</option>
+                            <label for="keterangan" id="labelKeterangan">Keterangan</label>
+                            <input type="text" id="keterangan" maxlength="100" autocomplete="off" placeholder="Contoh: Makan siang, Uang saku...">
+                        </div>
+                        <p class="error-msg" id="errorMsg" role="alert"></p>
+                        <div class="form-aksi" id="formAksi">
+                            <button type="submit" class="btn btn-primary" id="btnSimpan">+ Simpan Transaksi</button>
+                            <button type="button" class="btn btn-sekunder" id="btnBatalEdit" hidden>Batal</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="card wallets-card" id="walletsCard" aria-labelledby="judulWallets">
+                    <div class="wallets-head">
+                        <div>
+                            <span class="wallets-kicker">MULTI-WALLET</span>
+                            <h3 id="judulWallets">Dompet & Akun</h3>
+                            <p>Pantau saldo Tunai, Bank, & E-Wallet secara otomatis.</p>
+                        </div>
+                        <span class="wallets-count" id="jumlahDompet">0 dompet</span>
+                    </div>
+
+                    <div class="wallets-grid" id="daftarDompet"></div>
+
+                    <h4 class="wallet-form-title" id="judulFormDompet">Tambah dompet baru</h4>
+                    <form class="wallet-form" id="formDompet" novalidate>
+                        <div class="form-group">
+                            <label for="namaDompet">Nama dompet</label>
+                            <input type="text" id="namaDompet" maxlength="40" autocomplete="off" placeholder="Contoh: Mandiri, OVO">
+                        </div>
+                        <div class="form-group">
+                            <label for="tipeDompet">Tipe</label>
+                            <select id="tipeDompet">
+                                <option value="tunai">Tunai</option>
+                                <option value="bank">Bank</option>
+                                <option value="ewallet">E-Wallet</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="tanggal">Tanggal</label>
-                            <input type="date" id="tanggal" min="2000-01-01" max="2100-12-31">
+                            <label for="saldoAwalDompet">Saldo awal (Rp)</label>
+                            <input type="text" id="saldoAwalDompet" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="0">
                         </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="dompet" id="labelDompet">Dompet / Akun</label>
-                            <select id="dompet"></select>
+                        <div class="wallet-form-actions">
+                            <button type="submit" class="btn btn-primary" id="btnSimpanDompet">+ Tambah</button>
+                            <button type="button" class="btn btn-sekunder" id="btnBatalDompet" hidden>Batal</button>
                         </div>
-                        <div class="form-group" id="grupKeDompet" hidden>
-                            <label for="keDompet">Ke dompet</label>
-                            <select id="keDompet"></select>
-                        </div>
-                        <div class="form-group" id="grupKategori">
-                            <label for="kategori">Kategori</label>
-                            <select id="kategori"></select>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="nominal">Nominal (Rp)</label>
-                            <input type="text" id="nominal" inputmode="numeric" autocomplete="off" placeholder="Contoh: 25.000">
-                        </div>
-                        <div class="form-group" id="grupBiayaAdmin" hidden>
-                            <label for="biayaAdmin">Biaya admin <span class="sub">(opsional)</span></label>
-                            <input type="text" id="biayaAdmin" inputmode="numeric" autocomplete="off" placeholder="0">
-                        </div>
-                    </div>
-                    <p class="transfer-hint" id="transferHint" hidden>Nominal transfer tidak dihitung sebagai pemasukan atau pengeluaran. Jika biaya admin diisi, biaya tersebut dicatat sebagai pengeluaran kategori <strong>Biaya Admin</strong>.</p>
-                    <div class="form-group">
-                        <label for="keterangan" id="labelKeterangan">Keterangan</label>
-                        <input type="text" id="keterangan" maxlength="100" autocomplete="off" placeholder="Contoh: Makan siang, Uang saku...">
-                    </div>
-                    <p class="error-msg" id="errorMsg" role="alert"></p>
-                    <div class="form-aksi" id="formAksi">
-                        <button type="submit" class="btn btn-primary" id="btnSimpan">+ Simpan Transaksi</button>
-                        <button type="button" class="btn btn-sekunder" id="btnBatalEdit" hidden>Batal</button>
-                    </div>
-                </form>
-            </section>
+                    </form>
+                    <p class="wallet-error" id="errorDompet" role="alert"></p>
+                </section>
+            </div>
+        </div>
 
-            <section class="card wallets-card" id="walletsCard" aria-labelledby="judulWallets">
-                <div class="wallets-head">
-                    <div>
-                        <span class="wallets-kicker">MULTI-WALLET</span>
-                        <h3 id="judulWallets">Dompet & Akun</h3>
-                        <p>Pantau saldo Tunai, Bank, & E-Wallet secara otomatis.</p>
+        <!-- TAB 2: RIWAYAT -->
+        <div class="tab-panel" data-tab-panel="riwayat" hidden>
+            <section class="card riwayat-card">
+                <div class="riwayat-header">
+                    <h3>Riwayat Transaksi</h3>
+                    <div class="filter-grup">
+                        <button type="button" class="filter-btn aktif" data-filter="semua" aria-pressed="true">Semua</button>
+                        <button type="button" class="filter-btn" data-filter="masuk" aria-pressed="false">Masuk</button>
+                        <button type="button" class="filter-btn" data-filter="keluar" aria-pressed="false">Keluar</button>
+                        <button type="button" class="filter-btn" data-filter="transfer" aria-pressed="false">Transfer</button>
                     </div>
-                    <span class="wallets-count" id="jumlahDompet">0 dompet</span>
                 </div>
 
-                <div class="wallets-grid" id="daftarDompet"></div>
+                <div class="riwayat-tools">
+                    <input type="search" id="cari" placeholder="Cari keterangan, kategori, atau dompet..." aria-label="Cari transaksi" autocomplete="off">
+                    <select id="filterDompet" aria-label="Filter berdasarkan dompet"></select>
+                </div>
+                <p class="info-daftar" id="infoDaftar"></p>
 
-                <h4 class="wallet-form-title" id="judulFormDompet">Tambah dompet baru</h4>
-                <form class="wallet-form" id="formDompet" novalidate>
-                    <div class="form-group">
-                        <label for="namaDompet">Nama dompet</label>
-                        <input type="text" id="namaDompet" maxlength="40" autocomplete="off" placeholder="Contoh: Mandiri, OVO">
-                    </div>
-                    <div class="form-group">
-                        <label for="tipeDompet">Tipe</label>
-                        <select id="tipeDompet">
-                            <option value="tunai">Tunai</option>
-                            <option value="bank">Bank</option>
-                            <option value="ewallet">E-Wallet</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="saldoAwalDompet">Saldo awal (Rp)</label>
-                        <input type="text" id="saldoAwalDompet" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="0">
-                    </div>
-                    <div class="wallet-form-actions">
-                        <button type="submit" class="btn btn-primary" id="btnSimpanDompet">+ Tambah</button>
-                        <button type="button" class="btn btn-sekunder" id="btnBatalDompet" hidden>Batal</button>
-                    </div>
-                </form>
-                <p class="wallet-error" id="errorDompet" role="alert"></p>
+                <ul class="list-transaksi" id="listTransaksi"></ul>
+
+                <button type="button" class="btn btn-sekunder btn-lebih" id="btnLebih" hidden>Tampilkan lebih banyak</button>
+                <button type="button" class="btn btn-sekunder btn-export" id="btnExport">Export Excel / CSV (0 transaksi)</button>
             </section>
         </div>
 
-        <section class="card riwayat-card">
-            <div class="riwayat-header">
-                <h3>Riwayat Transaksi</h3>
-                <div class="filter-grup">
-                    <button type="button" class="filter-btn aktif" data-filter="semua" aria-pressed="true">Semua</button>
-                    <button type="button" class="filter-btn" data-filter="masuk" aria-pressed="false">Masuk</button>
-                    <button type="button" class="filter-btn" data-filter="keluar" aria-pressed="false">Keluar</button>
-                    <button type="button" class="filter-btn" data-filter="transfer" aria-pressed="false">Transfer</button>
+        <!-- TAB 3: LAPORAN -->
+        <div class="tab-panel" data-tab-panel="laporan" hidden>
+            <section class="card">
+                <h3>Laporan & Insight</h3>
+                <section class="insight-panel" aria-labelledby="judulInsight" aria-live="polite">
+                    <div class="insight-head">
+                        <div>
+                            <span class="insight-kicker">YOUR MONEY, DECODED</span>
+                            <h4 id="judulInsight">Insight Keuangan</h4>
+                            <p id="insightSubtitle">Ringkasan kebiasaan keuangan berdasarkan periode yang dipilih.</p>
+                        </div>
+                        <span class="insight-period-chip" id="insightPeriod">Periode aktif</span>
+                    </div>
+                    <div class="insight-grid">
+                        <div class="insight-stat">
+                            <span class="insight-stat-label">Rata-rata pengeluaran / hari</span>
+                            <strong class="insight-stat-value" id="insightDailyAvg">Rp 0</strong>
+                            <span class="insight-stat-caption" id="insightDailyCaption">Belum ada pengeluaran</span>
+                        </div>
+                        <div class="insight-stat">
+                            <span class="insight-stat-label">Kategori paling banyak</span>
+                            <strong class="insight-stat-value category" id="insightTopCategory">—</strong>
+                            <span class="insight-stat-caption" id="insightTopCaption">Belum ada data kategori</span>
+                        </div>
+                        <div class="insight-stat">
+                            <span class="insight-stat-label">Rasio sisa pemasukan</span>
+                            <strong class="insight-stat-value" id="insightSavingRate">—</strong>
+                            <span class="insight-stat-caption" id="insightSavingCaption">Menunggu data pemasukan</span>
+                        </div>
+                        <div class="insight-stat">
+                            <span class="insight-stat-label">Pengeluaran vs bulan lalu</span>
+                            <strong class="insight-stat-value" id="insightComparison">—</strong>
+                            <span class="insight-stat-caption" id="insightComparisonCaption">Pilih periode bulanan</span>
+                        </div>
+                    </div>
+                    <div class="insight-notes" id="insightNotes"></div>
+                </section>
+                <h4>Pengeluaran per Kategori — <span class="sub" id="labelKategori"></span></h4>
+                <div id="laporanKategori"></div>
+                <h4>Tren 6 Bulan Terakhir <span class="sub">(ketuk bulan untuk melihat detailnya)</span></h4>
+                <div id="laporanTren"></div>
+                <div class="legend" id="legendTren" hidden>
+                    <span><i class="legend-masuk"></i>Pemasukan</span>
+                    <span><i class="legend-keluar"></i>Pengeluaran</span>
                 </div>
-            </div>
-
-            <div class="riwayat-tools">
-                <input type="search" id="cari" placeholder="Cari keterangan, kategori, atau dompet..." aria-label="Cari transaksi" autocomplete="off">
-                <select id="filterDompet" aria-label="Filter berdasarkan dompet"></select>
-            </div>
-            <p class="info-daftar" id="infoDaftar"></p>
-
-            <ul class="list-transaksi" id="listTransaksi"></ul>
-
-            <button type="button" class="btn btn-sekunder btn-lebih" id="btnLebih" hidden>Tampilkan lebih banyak</button>
-            <button type="button" class="btn btn-sekunder btn-export" id="btnExport">Export Excel / CSV (0 transaksi)</button>
-        </section>
-
-        <section class="card">
-            <h3>Laporan & Insight</h3>
-            <section class="insight-panel" aria-labelledby="judulInsight" aria-live="polite">
-                <div class="insight-head">
-                    <div>
-                        <span class="insight-kicker">YOUR MONEY, DECODED</span>
-                        <h4 id="judulInsight">Insight Keuangan</h4>
-                        <p id="insightSubtitle">Ringkasan kebiasaan keuangan berdasarkan periode yang dipilih.</p>
-                    </div>
-                    <span class="insight-period-chip" id="insightPeriod">Periode aktif</span>
-                </div>
-                <div class="insight-grid">
-                    <div class="insight-stat">
-                        <span class="insight-stat-label">Rata-rata pengeluaran / hari</span>
-                        <strong class="insight-stat-value" id="insightDailyAvg">Rp 0</strong>
-                        <span class="insight-stat-caption" id="insightDailyCaption">Belum ada pengeluaran</span>
-                    </div>
-                    <div class="insight-stat">
-                        <span class="insight-stat-label">Kategori paling banyak</span>
-                        <strong class="insight-stat-value category" id="insightTopCategory">—</strong>
-                        <span class="insight-stat-caption" id="insightTopCaption">Belum ada data kategori</span>
-                    </div>
-                    <div class="insight-stat">
-                        <span class="insight-stat-label">Rasio sisa pemasukan</span>
-                        <strong class="insight-stat-value" id="insightSavingRate">—</strong>
-                        <span class="insight-stat-caption" id="insightSavingCaption">Menunggu data pemasukan</span>
-                    </div>
-                    <div class="insight-stat">
-                        <span class="insight-stat-label">Pengeluaran vs bulan lalu</span>
-                        <strong class="insight-stat-value" id="insightComparison">—</strong>
-                        <span class="insight-stat-caption" id="insightComparisonCaption">Pilih periode bulanan</span>
-                    </div>
-                </div>
-                <div class="insight-notes" id="insightNotes"></div>
             </section>
-            <h4>Pengeluaran per Kategori — <span class="sub" id="labelKategori"></span></h4>
-            <div id="laporanKategori"></div>
-            <h4>Tren 6 Bulan Terakhir <span class="sub">(ketuk bulan untuk melihat detailnya)</span></h4>
-            <div id="laporanTren"></div>
-            <div class="legend" id="legendTren" hidden>
-                <span><i class="legend-masuk"></i>Pemasukan</span>
-                <span><i class="legend-keluar"></i>Pengeluaran</span>
-            </div>
-        </section>
+        </div>
 
-        <section class="card budget-card" id="budgetCard" aria-labelledby="judulBudget">
-            <div class="budget-head">
-                <div>
-                    <span class="budget-kicker">PLAN YOUR SPENDING</span>
-                    <h3 id="judulBudget">Monthly Budget</h3>
-                    <p>Atur batas pengeluaran tiap kategori, lalu pantau supaya tetap on track.</p>
+        <!-- TAB 4: TARGET & BACKUP -->
+        <div class="tab-panel" data-tab-panel="target" hidden>
+            <section class="card budget-card" id="budgetCard" aria-labelledby="judulBudget">
+                <div class="budget-head">
+                    <div>
+                        <span class="budget-kicker">PLAN YOUR SPENDING</span>
+                        <h3 id="judulBudget">Monthly Budget</h3>
+                        <p>Atur batas pengeluaran tiap kategori, lalu pantau supaya tetap on track.</p>
+                    </div>
+                    <div class="budget-month">
+                        <label for="bulanAnggaran">Periode anggaran</label>
+                        <input type="month" id="bulanAnggaran">
+                        <button type="button" class="btn btn-copy-budget" id="btnSalinAnggaran">Salin dari bulan lalu</button>
+                    </div>
                 </div>
-                <div class="budget-month">
-                    <label for="bulanAnggaran">Periode anggaran</label>
-                    <input type="month" id="bulanAnggaran">
-                    <button type="button" class="btn btn-copy-budget" id="btnSalinAnggaran">Salin dari bulan lalu</button>
-                </div>
-            </div>
 
-            <div class="budget-stats" aria-live="polite">
-                <div class="budget-stat">
-                    <span>Total anggaran</span>
-                    <strong id="budgetTotal">Rp 0</strong>
+                <div class="budget-stats" aria-live="polite">
+                    <div class="budget-stat">
+                        <span>Total anggaran</span>
+                        <strong id="budgetTotal">Rp 0</strong>
+                    </div>
+                    <div class="budget-stat">
+                        <span>Sudah terpakai</span>
+                        <strong id="budgetTerpakai">Rp 0</strong>
+                    </div>
+                    <div class="budget-stat">
+                        <span>Sisa anggaran</span>
+                        <strong id="budgetSisa">Rp 0</strong>
+                    </div>
                 </div>
-                <div class="budget-stat">
-                    <span>Sudah terpakai</span>
-                    <strong id="budgetTerpakai">Rp 0</strong>
-                </div>
-                <div class="budget-stat">
-                    <span>Sisa anggaran</span>
-                    <strong id="budgetSisa">Rp 0</strong>
-                </div>
-            </div>
 
-            <div class="budget-summary">
-                <div class="budget-summary-top">
-                    <strong id="budgetStatus">Belum ada anggaran</strong>
-                    <span id="budgetPersen">0% terpakai</span>
+                <div class="budget-summary">
+                    <div class="budget-summary-top">
+                        <strong id="budgetStatus">Belum ada anggaran</strong>
+                        <span id="budgetPersen">0% terpakai</span>
+                    </div>
+                    <div class="budget-track" role="progressbar" aria-label="Pemakaian total anggaran" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budgetProgressRole">
+                        <div class="budget-track-fill" id="budgetProgress"></div>
+                    </div>
+                    <p class="budget-summary-note" id="budgetSummaryNote">Mulai dengan menentukan batas pengeluaran untuk kategori pilihanmu.</p>
+                    <p class="budget-unassigned" id="budgetUnassigned" hidden></p>
                 </div>
-                <div class="budget-track" role="progressbar" aria-label="Pemakaian total anggaran" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budgetProgressRole">
-                    <div class="budget-track-fill" id="budgetProgress"></div>
-                </div>
-                <p class="budget-summary-note" id="budgetSummaryNote">Mulai dengan menentukan batas pengeluaran untuk kategori pilihanmu.</p>
-                <p class="budget-unassigned" id="budgetUnassigned" hidden></p>
-            </div>
 
-            <h4 class="budget-form-title">Atur anggaran kategori</h4>
-            <form class="budget-form" id="formAnggaran" novalidate>
-                <div class="form-group">
-                    <label for="kategoriAnggaran">Kategori pengeluaran</label>
-                    <select id="kategoriAnggaran"></select>
-                </div>
-                <div class="form-group">
-                    <label for="nominalAnggaran">Batas anggaran (Rp)</label>
-                    <input type="text" id="nominalAnggaran" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="Contoh: 500.000">
-                </div>
-                <button type="submit" class="btn btn-primary" id="btnSimpanAnggaran">+ Simpan Anggaran</button>
-            </form>
-            <p class="budget-error" id="errorAnggaran" role="alert"></p>
+                <h4 class="budget-form-title">Atur anggaran kategori</h4>
+                <form class="budget-form" id="formAnggaran" novalidate>
+                    <div class="form-group">
+                        <label for="kategoriAnggaran">Kategori pengeluaran</label>
+                        <select id="kategoriAnggaran"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="nominalAnggaran">Batas anggaran (Rp)</label>
+                        <input type="text" id="nominalAnggaran" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="Contoh: 500.000">
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btnSimpanAnggaran">+ Simpan Anggaran</button>
+                </form>
+                <p class="budget-error" id="errorAnggaran" role="alert"></p>
 
-            <div class="budget-list-head">
-                <h4>Anggaran per kategori</h4>
-                <span id="jumlahKategoriAnggaran">0 kategori</span>
-            </div>
-            <div class="budget-list" id="daftarAnggaran"></div>
-        </section>
+                <div class="budget-list-head">
+                    <h4>Anggaran per kategori</h4>
+                    <span id="jumlahKategoriAnggaran">0 kategori</span>
+                </div>
+                <div class="budget-list" id="daftarAnggaran"></div>
+            </section>
 
-        <section class="card goals-card" id="goalsCard" aria-labelledby="judulGoals">
-            <div class="goals-head">
-                <div>
-                    <span class="goals-kicker">SAVE FOR SOMETHING BIG</span>
-                    <h3 id="judulGoals">Saving Goals</h3>
-                    <p>Bikin target, sisihkan uang sedikit demi sedikit, dan rayakan progresmu. Satu langkah kecil tetap berarti.</p>
+            <section class="card goals-card" id="goalsCard" aria-labelledby="judulGoals">
+                <div class="goals-head">
+                    <div>
+                        <span class="goals-kicker">SAVE FOR SOMETHING BIG</span>
+                        <h3 id="judulGoals">Saving Goals</h3>
+                        <p>Bikin target, sisihkan uang sedikit demi sedikit, dan rayakan progresmu. Satu langkah kecil tetap berarti.</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="goals-overview" aria-live="polite">
-                <div class="goals-overview-item">
-                    <span>Total target</span>
-                    <strong id="goalsTotalTarget">Rp 0</strong>
+                <div class="goals-overview" aria-live="polite">
+                    <div class="goals-overview-item">
+                        <span>Total target</span>
+                        <strong id="goalsTotalTarget">Rp 0</strong>
+                    </div>
+                    <div class="goals-overview-item">
+                        <span>Sudah terkumpul</span>
+                        <strong id="goalsTotalSaved">Rp 0</strong>
+                    </div>
+                    <div class="goals-overview-item">
+                        <span>Target tercapai</span>
+                        <strong id="goalsCompleted">0 target</strong>
+                    </div>
                 </div>
-                <div class="goals-overview-item">
-                    <span>Sudah terkumpul</span>
-                    <strong id="goalsTotalSaved">Rp 0</strong>
-                </div>
-                <div class="goals-overview-item">
-                    <span>Target tercapai</span>
-                    <strong id="goalsCompleted">0 target</strong>
-                </div>
-            </div>
 
-            <div class="goals-total-progress">
-                <div class="goals-total-top">
-                    <strong>Progres tabungan keseluruhan</strong>
-                    <span id="goalsOverallPercent">0%</span>
+                <div class="goals-total-progress">
+                    <div class="goals-total-top">
+                        <strong>Progres tabungan keseluruhan</strong>
+                        <span id="goalsOverallPercent">0%</span>
+                    </div>
+                    <div class="goals-total-track" id="goalsOverallTrack" role="progressbar" aria-label="Progres seluruh target tabungan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="goals-total-fill" id="goalsOverallFill"></div>
+                    </div>
                 </div>
-                <div class="goals-total-track" id="goalsOverallTrack" role="progressbar" aria-label="Progres seluruh target tabungan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                    <div class="goals-total-fill" id="goalsOverallFill"></div>
-                </div>
-            </div>
 
-            <h4 class="goals-form-title" id="judulFormTarget">Buat target tabungan baru</h4>
-            <form class="goals-form" id="formTargetTabungan" novalidate>
-                <div class="form-group">
-                    <label for="namaTarget">Nama target</label>
-                    <input type="text" id="namaTarget" maxlength="60" autocomplete="off" placeholder="Contoh: Laptop baru">
-                </div>
-                <div class="form-group">
-                    <label for="nominalTarget">Nominal target (Rp)</label>
-                    <input type="text" id="nominalTarget" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="10.000.000">
-                </div>
-                <div class="form-group">
-                    <label for="tenggatTarget">Target waktu <span class="sub">(opsional)</span></label>
-                    <input type="month" id="tenggatTarget">
-                </div>
-                <div class="goals-form-actions">
-                    <button type="submit" class="btn btn-primary" id="btnSimpanTarget">+ Buat Target</button>
-                    <button type="button" class="btn btn-sekunder" id="btnBatalTarget" hidden>Batal</button>
-                </div>
-            </form>
-            <p class="goals-error" id="errorTarget" role="alert"></p>
-            <p class="goals-note">Catatan: setoran di sini dicatat sebagai progres target tabungan dan tidak otomatis mengurangi saldo utama atau membuat transaksi baru.</p>
+                <h4 class="goals-form-title" id="judulFormTarget">Buat target tabungan baru</h4>
+                <form class="goals-form goals-form-v2" id="formTargetTabungan" novalidate>
+                    <div class="form-group">
+                        <label for="namaTarget">Nama target</label>
+                        <input type="text" id="namaTarget" maxlength="60" autocomplete="off" placeholder="Contoh: Laptop baru">
+                    </div>
+                    <div class="form-group">
+                        <label for="nominalTarget">Nominal target (Rp)</label>
+                        <input type="text" id="nominalTarget" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="10.000.000">
+                    </div>
+                    <div class="form-group">
+                        <label for="terkumpulTarget">Sudah terkumpul (Rp)</label>
+                        <input type="text" id="terkumpulTarget" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="tenggatTarget">Target waktu <span class="sub">(opsional)</span></label>
+                        <input type="month" id="tenggatTarget">
+                    </div>
+                    <div class="goals-form-actions">
+                        <button type="submit" class="btn btn-primary" id="btnSimpanTarget">+ Buat Target</button>
+                        <button type="button" class="btn btn-sekunder" id="btnBatalTarget" hidden>Batal</button>
+                    </div>
+                </form>
+                <p class="goals-error" id="errorTarget" role="alert"></p>
+                <p class="goals-note">Catatan: setoran di sini dicatat sebagai progres target tabungan dan tidak otomatis mengurangi saldo utama atau membuat transaksi baru. Klik <strong>Edit target</strong> kalau perlu mengoreksi nominal terkumpul.</p>
 
-            <div class="goals-list-head">
-                <h4>Target tabunganmu</h4>
-                <span id="jumlahTargetTabungan">0 target</span>
-            </div>
-            <div class="goals-list" id="daftarTargetTabungan"></div>
-        </section>
+                <div class="goals-list-head">
+                    <h4>Target tabunganmu</h4>
+                    <span id="jumlahTargetTabungan">0 target</span>
+                </div>
+                <div class="goals-list" id="daftarTargetTabungan"></div>
+            </section>
 
-        <section class="card">
-            <h3>Cadangan Data</h3>
-            <p class="catatan">Data tersimpan di browser perangkat ini. Jika cache/data browser dihapus atau kamu pindah perangkat, data bisa hilang. Unduh backup secara berkala, lalu pulihkan lewat tombol Restore.</p>
-            <p class="catatan" id="infoBackup"></p>
-            <div class="aksi-bawah">
-                <button type="button" class="btn btn-sekunder" id="btnBackup">Backup (JSON)</button>
-                <button type="button" class="btn btn-sekunder" id="btnRestore">Restore</button>
-                <button type="button" class="btn btn-bahaya btn-penuh" id="btnReset">Hapus Semua</button>
-            </div>
-            <input type="file" id="inputRestore" accept=".json,application/json" hidden>
-        </section>
+            <section class="card">
+                <h3>Cadangan Data</h3>
+                <p class="catatan">Data tersimpan di browser perangkat ini. Jika cache/data browser dihapus atau kamu pindah perangkat, data bisa hilang. Unduh backup secara berkala, lalu pulihkan lewat tombol Restore.</p>
+                <p class="catatan" id="infoBackup"></p>
+                <div class="aksi-bawah">
+                    <button type="button" class="btn btn-sekunder" id="btnBackup">Backup (JSON)</button>
+                    <button type="button" class="btn btn-sekunder" id="btnRestore">Restore</button>
+                    <button type="button" class="btn btn-bahaya btn-penuh" id="btnReset">Hapus Semua</button>
+                </div>
+                <input type="file" id="inputRestore" accept=".json,application/json" hidden>
+            </section>
+        </div>
 
         <footer>
             Data tersimpan pribadi di perangkatmu. Dibuat oleh Irwan.
@@ -371,12 +395,38 @@
 
     <button type="button" class="fab-catat" id="btnFabCatat" aria-label="Lompat ke form tambah transaksi">+ Catat</button>
 
+    <nav class="bottom-nav" id="bottomNav" aria-label="Menu utama aplikasi">
+        <button type="button" class="nav-item aktif" data-tab="beranda">
+            <span class="nav-ico">🏠</span>
+            <span>Beranda</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="riwayat">
+            <span class="nav-ico">🧾</span>
+            <span>Riwayat</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="laporan">
+            <span class="nav-ico">📊</span>
+            <span>Laporan</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="target">
+            <span class="nav-ico">🎯</span>
+            <span>Target</span>
+        </button>
+    </nav>
+
     <div class="toast" id="toast" role="status" aria-live="polite" hidden>
         <span id="toastPesan"></span>
         <button type="button" class="toast-aksi" id="toastAksi" hidden></button>
     </div>
 
     <script src="app.js"></script>
+    <script src="upgrade-v2.js"></script>
+    <script src="v3-analytics.js"></script>
+    <script src="v3-smart.js"></script>
+    <script src="v3-bills.js"></script>
+    <script src="v3-lock.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="v4-cloud.js"></script>
     <script>
         if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
             window.addEventListener("load", function () {

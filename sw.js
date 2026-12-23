@@ -1,9 +1,15 @@
-const CACHE_NAME = "kantong-v1";
+const CACHE_NAME = "kantong-v7";
 const ASET = [
     "./",
     "./index.html",
     "./style.css",
     "./app.js",
+    "./upgrade-v2.js",
+    "./v3-analytics.js",
+    "./v3-smart.js",
+    "./v3-bills.js",
+    "./v3-lock.js",
+    "./v4-cloud.js",
     "./manifest.json",
     "./icon.svg",
     "./icon-180.png",
